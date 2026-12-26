@@ -1,0 +1,22 @@
+{
+  "name": "qqbot-poke-plugin",
+  "version": "1.0.0",
+  "description": "TRSS-Yunzai 戳一戳插件，仅支持 QQ 官方机器人",
+  "keywords": [
+    "Yunzai",
+    "QQBot",
+    "poke",
+    "戳一戳"
+  ],
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib",
+    "resources",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ]
+}

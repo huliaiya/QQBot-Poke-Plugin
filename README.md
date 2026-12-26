@@ -1,0 +1,49 @@
+# QQBot-Poke-Plugin
+
+TRSS-Yunzai 戳一戳插件，仅支持 QQ 官方机器人（[QQBot-Plugin](https://gitee.com/wind-trace-typ/Yunzai-QQBot-Plugin) 适配器）。
+
+有人戳机器人时，按配置自动回复随机表情包、文本或二者混合。
+
+## 安装
+
+将本仓库放到 Yunzai 的 `plugins/QQBot-Poke-Plugin` 目录下，重启即可：
+
+```sh
+git clone <仓库地址> plugins/QQBot-Poke-Plugin
+```
+
+依赖 QQBot-Plugin 提供的 `notice.*.poke` 事件，无需额外安装依赖。
+
+## 配置
+
+首次加载会自动生成 `config/QQBot-Poke-Plugin.yaml`：
+
+```yaml
+Poke:
+  chuo: true            # 戳一戳开关
+  mode: image           # image / text / mix / random
+  imageApi: ""          # 戳一戳图片 API 地址，无特殊情况不需要填写
+  imageType: all        # all 随机类型；类型名（如 柴郡猫）；或索引（从 0 开始）
+  imageBlack:           # 随机类型排除列表
+    - default
+  textMode: hitokoto    # hitokoto（一言文本）/ list（自定义文本）
+  textList:
+    - 你干嘛哎呦
+```
+
+说明：
+
+- `mode`：`image` 返回图片，`text` 返回文本，`mix` 同时返回图片和文本，`random` 从三者中随机。
+- `imageType`：`all` 时从全部类型中随机（排除 `imageBlack`）；也可指定单个类型名，如 `柴郡猫`，或填索引数字。
+- 图片优先取 `resources/poke/<类型>/` 下的本地图片（随机选一张），没有则走图片 API（默认 `https://ciallo.kaguya.fan/?name=<类型>`）。
+- 自定义图库：在 `resources/poke/default/`（或任意自定义类型名目录）中放入图片即可，无需额外配置。
+
+## 事件说明
+
+仅响应 QQ 官方机器人适配器（`adapter_id` 为 `QQBot`）下发的戳一戳事件，并且只在被戳的是机器人自己时触发。其他适配器（OneBot 等）的戳一戳事件不会触发本插件。
+
+## 来源与许可
+
+本插件的戳一戳功能拆分自 [Yunzai-DF-Plugin](https://github.com/KaguyaJs/Yunzai-DF-Plugin)（作者 [@DenFengLai](https://github.com/DenFengLai)、[@KaguyaJs](https://github.com/KaguyaJs)），表情类型列表 `resources/json/FaceList.json` 与戳一戳文本 `resources/json/PokeText.json` 来自该插件。
+
+遵循 GPL-3.0-only 许可证，见 [LICENSE](./LICENSE)。
