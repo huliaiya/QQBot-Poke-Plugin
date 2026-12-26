@@ -46,6 +46,16 @@
   }
   .note b { color: #fff; }
   .footer { margin-top: 20px; text-align: center; color: #67708a; font-size: 12.5px; line-height: 1.8; }
+  {{if bgImage}}
+  body {
+    background-image:
+      linear-gradient(180deg, rgba(8,10,18,.82) 0%, rgba(8,10,18,.90) 100%),
+      url("{{bgImage}}");
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+  }
+  {{/if}}
 </style>
 </head>
 <body>
