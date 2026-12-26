@@ -13,6 +13,7 @@
   "main": "index.js",
   "files": [
     "index.js",
+    "guoba.support.js",
     "lib",
     "resources",
     "README.md",

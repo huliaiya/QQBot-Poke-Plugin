@@ -17,7 +17,9 @@ git clone --depth=1 https://cnb.cool/denfenglai/poke plugins/QQBot-Poke-Plugin/r
 
 ## 配置
 
-首次加载会自动生成 `config/QQBot-Poke-Plugin.yaml`：
+可以在锅巴面板（[guoba-plugin-next](https://github.com/cchanlan/guoba-plugin-next) / Guoba-Plugin）的「插件配置」→「QQBot 戳一戳」中直接修改配置。
+
+也可以手动编辑首次加载自动生成的 `config/QQBot-Poke-Plugin.yaml`：
 
 ```yaml
 Poke:
