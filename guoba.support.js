@@ -62,7 +62,7 @@ export function supportGuoba() {
         {
           field: "Poke.imageApi",
           label: "戳一戳图片Api域名",
-          bottomHelpMessage: "本地图库没有图片时使用的 api 地址，需包含 http:// 或 https:// 前缀，无特殊情况留空即可",
+          bottomHelpMessage: "GitHub Pages 图库不可用时的兜底 api 地址，需包含 http:// 或 https:// 前缀，无特殊情况留空即可",
           component: "Input",
         },
         { component: "Divider", label: "文字配置" },

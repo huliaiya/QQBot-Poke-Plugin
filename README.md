@@ -6,14 +6,21 @@ TRSS-Yunzai 戳一戳插件，仅支持 QQ 官方机器人（[QQBot-Plugin](http
 
 ## 安装
 
-将本仓库放到 Yunzai 的 `plugins/QQBot-Poke-Plugin` 目录下，并克隆戳一戳图库到 `resources/poke`，重启即可：
+将本仓库放到 Yunzai 的 `plugins/QQBot-Poke-Plugin` 目录下，重启即可：
 
 ```sh
 git clone https://github.com/huliaiya/QQBot-Poke-Plugin plugins/QQBot-Poke-Plugin
-git clone --depth=1 https://cnb.cool/denfenglai/poke plugins/QQBot-Poke-Plugin/resources/poke
 ```
 
-依赖 QQBot-Plugin 提供的 `notice.*.poke` 事件，无需额外安装依赖。图库来自 [cnb.cool/denfenglai/poke](https://cnb.cool/denfenglai/poke)，体积较大（17642 个文件，含 git 历史约 8GB，仅图片约 3.5GB），不随插件仓库分发。
+依赖 QQBot-Plugin 提供的 `notice.*.poke` 事件，无需额外安装依赖。
+
+图片默认来自 GitHub Pages 图库 [huliaiya/poke-pages](https://github.com/huliaiya/poke-pages)（站点：https://huliaiya.github.io/poke-pages/ ，54 个类型、每类 20 张 webp，通过 `index.json` 索引随机选图），无需本地图库。
+
+如需使用全量图库（54 个类型、17642 个文件，约 4GB），可自行克隆到 `resources/poke`（来源 [cnb.cool/denfenglai/poke](https://cnb.cool/denfenglai/poke)），插件会优先使用本地图库：
+
+```sh
+git clone --depth=1 https://cnb.cool/denfenglai/poke plugins/QQBot-Poke-Plugin/resources/poke
+```
 
 ## 配置
 
@@ -38,7 +45,7 @@ Poke:
 
 - `mode`：`image` 返回图片，`text` 返回文本，`mix` 同时返回图片和文本，`random` 从三者中随机。
 - `imageType`：`all` 时从类型中随机（排除 `imageBlack`，本地有图库时只在本地实际存在的类型中随机）；也可指定单个类型名，如 `柴郡猫`，或填索引数字。
-- 图片优先取 `resources/poke/<类型>/` 下的本地图片（随机选一张）。本地没有图库时才回退到图片 API（`imageApi`，默认 `https://ciallo.kaguya.fan/?name=<类型>`，该服务目前已不可用，建议使用本地图库）。
+- 图片来源顺序：`resources/poke/<类型>/` 本地图库（存在类型目录时只用本地）→ GitHub Pages 图库（https://huliaiya.github.io/poke-pages/ ，读取 `index.json` 随机选一张）→ 图片 API（`imageApi`，默认 `https://ciallo.kaguya.fan/?name=<类型>`，该服务目前已不可用）。
 - 自定义图库：在 `resources/poke/default/`（或任意自定义类型名目录）中放入图片即可，无需额外配置。
 
 ## 事件说明
