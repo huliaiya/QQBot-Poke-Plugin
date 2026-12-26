@@ -86,7 +86,8 @@ export function supportGuoba() {
         },
       ],
       getConfigData() {
-        return { Poke: config.Poke }
+        const { statsToken, ...poke } = config.Poke
+        return { Poke: poke }
       },
       async setConfigData(data, { Result }) {
         for (const key in data) {
