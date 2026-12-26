@@ -1,6 +1,10 @@
 import { config, configSave } from "./lib/config.js"
 import { FaceList } from "./lib/face.js"
 
+// GitHub Pages 图库中 FaceList.json 之外的类型目录
+const PagesExtraTypes = ["chiikawa", "kemomimi", "宇佐纪"]
+const ImageTypeList = [...new Set([...FaceList, ...PagesExtraTypes])]
+
 export function supportGuoba() {
   return {
     pluginInfo: {
@@ -40,11 +44,10 @@ export function supportGuoba() {
         {
           field: "Poke.imageType",
           label: "戳一戳图片类型",
-          component: "Select",
-          bottomHelpMessage: "all 为随机类型，也可指定单个类型；自定义图片需在 resources/poke/<类型>/ 中添加",
+          component: "RadioGroup",
+          bottomHelpMessage: "all 为随机类型，也可指定单个类型",
           componentProps: {
-            placeholder: "请选择戳一戳图片类型",
-            options: [{ label: "随机类型", value: "all" }, ...FaceList.map(name => ({ label: name, value: name }))],
+            options: [{ label: "随机类型", value: "all" }, ...ImageTypeList.map(name => ({ label: name, value: name }))],
           },
           required: true,
         },
@@ -56,7 +59,7 @@ export function supportGuoba() {
           componentProps: {
             allowClear: true,
             mode: "tags",
-            options: FaceList.map(name => ({ value: name })),
+            options: ImageTypeList.map(name => ({ value: name })),
           },
         },
         {
