@@ -26,7 +26,9 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .subtitle { margin-top: 8px; color: #98a3ba; font-size: 15px; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+  .meta-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; color: #98a3ba; font-size: 13.5px; }
+  .meta-row b { color: #fff; font-weight: 700; }
   .stat-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 20px 24px; }
   .stat-card .num { font-size: 46px; font-weight: 800; color: #fff; line-height: 1.15; font-variant-numeric: tabular-nums; }
   .stat-card .label { margin-top: 6px; color: #98a3ba; font-size: 14px; }
@@ -59,6 +61,11 @@
   <div class="cards">
     <div class="stat-card"><div class="num">{{today}}</div><div class="label">今日调用次数</div></div>
     <div class="stat-card"><div class="num">{{total}}</div><div class="label">累计调用次数</div></div>
+    <div class="stat-card"><div class="num">{{errorRate}}%</div><div class="label">调用错误率</div></div>
+  </div>
+  <div class="meta-row">
+    <span>图库：<b>{{typesCount}}</b> 个类型 · <b>{{filesCount}}</b> 张图片</span>
+    <span>失败：今日 <b>{{errorToday}}</b> 次 · 累计 <b>{{errorTotal}}</b> 次</span>
   </div>
   <div class="panel">
     <h3>调用排行（累计）</h3>
