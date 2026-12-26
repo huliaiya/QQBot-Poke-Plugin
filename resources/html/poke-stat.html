@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "PokeFont";
+    src: url("../../../../plugins/QQBot-Poke-Plugin/resources/font/LXGWNeoXiHeiScreen.ttf") format("truetype");
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0b0d16; }
+  body {
+    width: 860px;
+    color: #eef1f8;
+    font-family: "PokeFont", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
+    background:
+      radial-gradient(700px 420px at 12% -10%, rgba(70,110,220,.5), transparent 60%),
+      radial-gradient(640px 380px at 92% 0%, rgba(160,90,255,.38), transparent 55%),
+      linear-gradient(180deg, #0c1020 0%, #0a0c15 100%);
+    padding: 36px 38px 28px;
+  }
+  .head { text-align: center; margin-bottom: 24px; }
+  .title {
+    font-size: 40px; font-weight: 800; letter-spacing: 2px;
+    background: linear-gradient(92deg, #7bd3ff 0%, #b18cff 55%, #ff9bd2 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .subtitle { margin-top: 8px; color: #98a3ba; font-size: 15px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .stat-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 20px 24px; }
+  .stat-card .num { font-size: 46px; font-weight: 800; color: #fff; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat-card .label { margin-top: 6px; color: #98a3ba; font-size: 14px; }
+  .panel { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 20px 24px; }
+  .panel h3 { margin: 0 0 14px; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #fff; }
+  .panel h3::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #7bd3ff, #b18cff); }
+  .row { margin: 10px 0; }
+  .row-head { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 5px; }
+  .row-name { color: #eef1f8; }
+  .row-count { color: #98a3ba; font-variant-numeric: tabular-nums; }
+  .bar { height: 9px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7bd3ff, #b18cff); }
+  .empty { color: #98a3ba; font-size: 15px; padding: 8px 0; }
+  .error-box {
+    background: rgba(255,120,120,.10); border: 1px solid rgba(255,120,120,.35);
+    border-radius: 18px; padding: 26px; text-align: center; color: #ffd0d0; font-size: 17px; line-height: 1.9;
+  }
+  .error-box span { color: #98a3ba; font-size: 13px; }
+  .footer { margin-top: 20px; text-align: center; color: #67708a; font-size: 12.5px; line-height: 1.8; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="title">戳一戳调用统计</div>
+    <div class="subtitle">QQBot 戳一戳 · 数据来自 GitHub Pages stats.json</div>
+  </div>
+  {{if error}}
+  <div class="error-box">调用统计暂时获取不到，请稍后再试<br><span>{{error}}</span></div>
+  {{else}}
+  <div class="cards">
+    <div class="stat-card"><div class="num">{{today}}</div><div class="label">今日调用次数</div></div>
+    <div class="stat-card"><div class="num">{{total}}</div><div class="label">累计调用次数</div></div>
+  </div>
+  <div class="panel">
+    <h3>调用排行（累计）</h3>
+    {{if rankEmpty}}
+    <div class="empty">暂无调用记录，去戳一下机器人试试吧</div>
+    {{else}}
+    {{each top item}}
+    <div class="row">
+      <div class="row-head"><span class="row-name">{{item.name}}</span><span class="row-count">{{item.count}} 次</span></div>
+      <div class="bar"><i style="width:{{item.width}}%"></i></div>
+    </div>
+    {{/each}}
+    {{/if}}
+  </div>
+  {{/if}}
+  <div class="footer">
+    更新时间 {{updatedAtText}} · https://huliaiya.github.io/poke-pages/<br>
+    GPL-3.0-only · QQBot-Poke-Plugin
+  </div>
+</body>
+</html>

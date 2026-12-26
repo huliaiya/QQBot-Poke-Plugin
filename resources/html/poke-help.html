@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "PokeFont";
+    src: url("../../../../plugins/QQBot-Poke-Plugin/resources/font/LXGWNeoXiHeiScreen.ttf") format("truetype");
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0b0d16; }
+  body {
+    width: 860px;
+    color: #eef1f8;
+    font-family: "PokeFont", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
+    background:
+      radial-gradient(700px 420px at 12% -10%, rgba(70,110,220,.5), transparent 60%),
+      radial-gradient(640px 380px at 92% 0%, rgba(160,90,255,.38), transparent 55%),
+      linear-gradient(180deg, #0c1020 0%, #0a0c15 100%);
+    padding: 36px 38px 28px;
+  }
+  .head { text-align: center; margin-bottom: 26px; }
+  .title {
+    font-size: 42px; font-weight: 800; letter-spacing: 2px;
+    background: linear-gradient(92deg, #7bd3ff 0%, #b18cff 55%, #ff9bd2 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .subtitle { margin-top: 8px; color: #98a3ba; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 14px; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #fff; }
+  .card h3::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #7bd3ff, #b18cff); }
+  .cmd { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 15px; }
+  .cmd code {
+    background: rgba(123,211,255,.15); color: #9fe0ff; padding: 4px 10px; border-radius: 8px;
+    font-size: 14px; font-weight: 700; font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+  .cmd span { color: #cfd6e6; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,.10); font-size: 15px; }
+  .kv:last-child { border-bottom: none; }
+  .kv .k { color: #98a3ba; }
+  .kv .v { color: #fff; font-weight: 600; }
+  .note {
+    margin-top: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px; padding: 16px 20px; color: #cfd6e6; font-size: 14px; line-height: 1.85;
+  }
+  .note b { color: #fff; }
+  .footer { margin-top: 20px; text-align: center; color: #67708a; font-size: 12.5px; line-height: 1.8; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="title">QQBot 戳一戳</div>
+    <div class="subtitle">QQ 官方机器人戳一戳助手 · 帮助</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>指令</h3>
+      <div class="cmd"><code>#戳一戳帮助</code><span>显示本帮助图</span></div>
+      <div class="cmd"><code>#戳一戳统计</code><span>查看今日与累计调用统计</span></div>
+      <div class="cmd"><code>#戳一戳调用量</code><span>同上（别名）</span></div>
+    </div>
+    <div class="card">
+      <h3>当前配置</h3>
+      <div class="kv"><span class="k">戳一戳开关</span><span class="v">{{chuoText}}</span></div>
+      <div class="kv"><span class="k">回复模式</span><span class="v">{{modeText}}</span></div>
+      <div class="kv"><span class="k">图片类型</span><span class="v">{{imageTypeText}}</span></div>
+      <div class="kv"><span class="k">文字类型</span><span class="v">{{textModeText}}</span></div>
+    </div>
+  </div>
+  <div class="note">
+    <b>怎么用：</b>在群聊或私聊里戳一戳机器人，按当前配置自动回复随机图片 / 文本 / 图片 + 文本 / 随机。<br>
+    <b>改配置：</b>锅巴面板「插件配置 → QQBot 戳一戳」，或编辑 <code>config/QQBot-Poke-Plugin.yaml</code>。<br>
+    <b>图库：</b>GitHub Pages 图库 {{typesCount}} 个类型、{{filesCount}} 张图片；随机类型排除 {{imageBlackCount}} 个，自定义文本 {{textListCount}} 条。
+  </div>
+  <div class="footer">
+    图库预览 https://huliaiya.github.io/poke-pages/ · 插件仓库 https://github.com/huliaiya/QQBot-Poke-Plugin<br>
+    {{generatedAt}} 生成 · GPL-3.0-only
+  </div>
+</body>
+</html>

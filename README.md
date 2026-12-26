@@ -14,13 +14,20 @@ git clone https://github.com/huliaiya/QQBot-Poke-Plugin plugins/QQBot-Poke-Plugi
 
 依赖 QQBot-Plugin 提供的 `notice.*.poke` 事件，无需额外安装依赖。
 
-图片默认来自 GitHub Pages 图库 [huliaiya/poke-pages](https://github.com/huliaiya/poke-pages)（站点：https://huliaiya.github.io/poke-pages/ ，54 个类型、每类 20 张 webp，通过 `index.json` 索引随机选图），无需本地图库。
+图片默认来自 GitHub Pages 图库 [huliaiya/poke-pages](https://github.com/huliaiya/poke-pages)（站点：https://huliaiya.github.io/poke-pages/ ，54 个类型、每类最多 150 张 webp，共 5500+ 张，通过 `index.json` 索引随机选图），无需本地图库。
 
 如需使用全量图库（54 个类型、17642 个文件，约 4GB），可自行克隆到 `resources/poke`（来源 [cnb.cool/denfenglai/poke](https://cnb.cool/denfenglai/poke)），插件会优先使用本地图库：
 
 ```sh
 git clone --depth=1 https://cnb.cool/denfenglai/poke plugins/QQBot-Poke-Plugin/resources/poke
 ```
+
+## 指令
+
+- `#戳一戳帮助`：发送帮助图（指令、当前配置、图库信息）
+- `#戳一戳统计` / `#戳一戳调用量`：发送调用统计图（今日与累计调用、累计排行 Top 10、更新时间）
+
+以上回复均为渲染图片（使用 TRSS-Yunzai 自带渲染后端）。
 
 ## 配置
 
