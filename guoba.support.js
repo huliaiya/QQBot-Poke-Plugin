@@ -2,7 +2,7 @@ import { config, configSave } from "./lib/config.js"
 import { FaceList } from "./lib/face.js"
 
 // GitHub Pages 图库中 FaceList.json 之外的类型目录
-const PagesExtraTypes = ["chiikawa", "kemomimi", "宇佐纪", "furry", "小龙娘 GPT", "大小姐 Claude", "大肥鱼 DeepSeek"]
+const PagesExtraTypes = ["chiikawa", "kemomimi", "宇佐纪", "furry", "小龙娘 GPT", "大小姐 Claude", "大肥鱼 DeepSeek", "奶龙"]
 const ImageTypeList = [...new Set([...FaceList, ...PagesExtraTypes])]
 
 export function supportGuoba() {
