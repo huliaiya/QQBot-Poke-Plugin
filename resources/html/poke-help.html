@@ -8,54 +8,61 @@
     src: url("../../../../plugins/QQBot-Poke-Plugin/resources/font/LXGWNeoXiHeiScreen.ttf") format("truetype");
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #0b0d16; }
+  html, body { margin: 0; padding: 0; background: #f6f8fc; }
   body {
-    width: 860px;
-    color: #eef1f8;
+    color: #1e293b;
     font-family: "PokeFont", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
     background:
-      radial-gradient(700px 420px at 12% -10%, rgba(70,110,220,.5), transparent 60%),
-      radial-gradient(640px 380px at 92% 0%, rgba(160,90,255,.38), transparent 55%),
-      linear-gradient(180deg, #0c1020 0%, #0a0c15 100%);
+      radial-gradient(700px 420px at 12% -10%, rgba(96,165,250,.25), transparent 60%),
+      radial-gradient(640px 380px at 92% 0%, rgba(167,139,250,.20), transparent 55%),
+      linear-gradient(180deg, #f8faff 0%, #eef2f9 100%);
     padding: 36px 38px 28px;
   }
   .head { text-align: center; margin-bottom: 26px; }
   .title {
     font-size: 42px; font-weight: 800; letter-spacing: 2px;
-    background: linear-gradient(92deg, #7bd3ff 0%, #b18cff 55%, #ff9bd2 100%);
+    background: linear-gradient(92deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .subtitle { margin-top: 8px; color: #98a3ba; font-size: 15px; }
-  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
-  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 20px 22px; }
-  .card h3 { margin: 0 0 14px; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #fff; }
-  .card h3::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #7bd3ff, #b18cff); }
-  .cmd { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 15px; }
-  .cmd code {
-    background: rgba(123,211,255,.15); color: #9fe0ff; padding: 4px 10px; border-radius: 8px;
-    font-size: 14px; font-weight: 700; font-family: ui-monospace, Menlo, Consolas, monospace;
+  .subtitle { margin-top: 8px; color: #64748b; font-size: 15px; }
+  .card, .stat-card, .panel {
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(255,255,255,.90);
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 28px rgba(15,23,42,.08);
+    backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
   }
-  .cmd span { color: #cfd6e6; }
-  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,.10); font-size: 15px; }
-  .kv:last-child { border-bottom: none; }
-  .kv .k { color: #98a3ba; }
-  .kv .v { color: #fff; font-weight: 600; }
-  .note {
-    margin-top: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
-    border-radius: 16px; padding: 16px 20px; color: #cfd6e6; font-size: 14px; line-height: 1.85;
-  }
-  .note b { color: #fff; }
-  .footer { margin-top: 20px; text-align: center; color: #67708a; font-size: 12.5px; line-height: 1.8; }
+  .card h3, .panel h3 { margin: 0 0 14px; font-size: 18px; font-weight: 700; color: #0f172a; }
+  .card h3::before, .panel h3::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #2563eb, #7c3aed); }
   {{if bgImage}}
   body {
     background-image:
-      linear-gradient(180deg, rgba(8,10,18,.82) 0%, rgba(8,10,18,.90) 100%),
+      linear-gradient(180deg, rgba(248,250,255,.80) 0%, rgba(238,242,249,.88) 100%),
       url("{{bgImage}}");
     background-size: cover;
     background-position: center 30%;
     background-repeat: no-repeat;
   }
   {{/if}}
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+  .card { padding: 20px 22px; }
+  .cmd { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 15px; }
+  .cmd code {
+    background: rgba(37,99,235,.10); color: #1d4ed8; padding: 4px 10px; border-radius: 8px;
+    font-size: 14px; font-weight: 700; font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+  .cmd span { color: #334155; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed rgba(15,23,42,.10); font-size: 15px; }
+  .kv:last-child { border-bottom: none; }
+  .kv .k { color: #64748b; }
+  .kv .v { color: #0f172a; font-weight: 600; }
+  .note {
+    margin-top: 16px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.90);
+    border-radius: 16px; padding: 16px 20px; color: #334155; font-size: 14px; line-height: 1.85;
+    box-shadow: 0 8px 28px rgba(15,23,42,.08);
+  }
+  .note b { color: #0f172a; }
+  .footer { margin-top: 20px; text-align: center; color: #64748b; font-size: 12.5px; line-height: 1.8; }
 </style>
 </head>
 <body>
