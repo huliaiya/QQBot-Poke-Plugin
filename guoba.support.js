@@ -68,6 +68,12 @@ export function supportGuoba() {
           bottomHelpMessage: "GitHub Pages 图库不可用时的兜底 api 地址，需包含 http:// 或 https:// 前缀，无特殊情况留空即可",
           component: "Input",
         },
+        {
+          field: "Poke.statsKey",
+          label: "统计上报密钥",
+          bottomHelpMessage: "与 Cloudflare Worker 的 REPORT_KEY 一致，用于 /report 鉴权（填了 statsApi 才需要）",
+          component: "Input",
+        },
         { component: "Divider", label: "文字配置" },
         {
           field: "Poke.textMode",
