@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -14,14 +15,14 @@
     font-family: "PokeFont", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
     background:
       radial-gradient(700px 420px at 12% -10%, rgba(96,165,250,.25), transparent 60%),
-      radial-gradient(640px 380px at 92% 0%, rgba(167,139,250,.20), transparent 55%),
+      radial-gradient(640px 380px at 92% 0%, rgba(125,211,252,.20), transparent 55%),
       linear-gradient(180deg, #f8faff 0%, #eef2f9 100%);
     padding: 36px 38px 28px;
   }
   .head { text-align: center; margin-bottom: 26px; }
   .title {
     font-size: 42px; font-weight: 800; letter-spacing: 2px;
-    background: linear-gradient(92deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+    background: linear-gradient(92deg, #2563eb 0%, #38bdf8 55%, #60a5fa 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .subtitle { margin-top: 8px; color: #64748b; font-size: 15px; }
@@ -33,7 +34,7 @@
     backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
   }
   .card h3, .panel h3 { margin: 0 0 14px; font-size: 18px; font-weight: 700; color: #0f172a; }
-  .card h3::before, .panel h3::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #2563eb, #7c3aed); }
+  .card h3::before, .panel h3::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #2563eb, #38bdf8); }
   {{if bgImage}}
   body {
     background-image:
@@ -63,6 +64,17 @@
   }
   .note b { color: #0f172a; }
   .footer { margin-top: 20px; text-align: center; color: #64748b; font-size: 12.5px; line-height: 1.8; }
+  :root { --hue: 0deg; --rainbow: linear-gradient(90deg, hsl(calc(var(--hue, 0deg) + 0deg), 58%, 46%), hsl(calc(var(--hue, 0deg) + 45deg), 58%, 46%), hsl(calc(var(--hue, 0deg) + 90deg), 58%, 46%), hsl(calc(var(--hue, 0deg) + 135deg), 58%, 46%), hsl(calc(var(--hue, 0deg) + 180deg), 58%, 46%), hsl(calc(var(--hue, 0deg) + 225deg), 58%, 46%), hsl(calc(var(--hue, 0deg) + 270deg), 58%, 46%), hsl(calc(var(--hue, 0deg) + 315deg), 58%, 46%), hsl(calc(var(--hue, 0deg) + 360deg), 58%, 46%)); }
+  .title, .card h3, .panel h3, .meta-row b, .stat-card .num, .stat-card .label,
+  .row-name, .row-count, .empty, .footer, .cmd code, .cmd span, .kv .k, .kv .v,
+  .note, .note b {
+    background-image: var(--rainbow);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+  .bar > i { background: var(--rainbow); }
+  .card h3::before, .panel h3::before { background: linear-gradient(180deg, #2563eb, #38bdf8); }
 </style>
 </head>
 <body>
