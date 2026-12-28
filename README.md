@@ -14,7 +14,7 @@ git clone https://github.com/huliaiya/QQBot-Poke-Plugin plugins/QQBot-Poke-Plugi
 
 依赖 QQBot-Plugin 提供的 `notice.*.poke` 事件，无需额外安装依赖。
 
-图片默认来自 GitHub Pages 图库 [huliaiya/poke-pages](https://github.com/huliaiya/poke-pages)（站点：https://huliaiya.github.io/poke-pages/ ，63 个类型、共 7,301 张（webp / gif / png），通过 `index.json` 索引随机选图），无需本地图库。
+图片默认来自 GitHub Pages 图库 [huliaiya/poke-pages](https://github.com/huliaiya/poke-pages)（站点：https://huliaiya.github.io/poke-pages/ ，63 个类型、共 7,301 张（webp / gif / png），通过 `index.json` 索引随机选图），无需本地图库。插件每次取图后通过统计接口上报，计入图库调用次数。
 
 如需使用全量图库（54 个类型、17642 个文件，约 4GB），可自行克隆到 `resources/poke`（来源 [cnb.cool/denfenglai/poke](https://cnb.cool/denfenglai/poke)），插件会优先使用本地图库：
 
@@ -53,6 +53,17 @@ Poke:
 - `mode`：`image` 返回图片，`text` 返回文本，`mix` 同时返回图片和文本，`random` 从三者中随机。
 - `imageType`：`all` 时从类型中随机（排除 `imageBlack`，本地有图库时只在本地实际存在的类型中随机）；也可指定单个类型名，如 `柴郡猫`，或填索引数字。
 - 图片来源顺序：`resources/poke/<类型>/` 本地图库（存在类型目录时只用本地）→ GitHub Pages 图库（https://huliaiya.github.io/poke-pages/ ，读取 `index.json` 随机选一张）→ 图片 API（`imageApi`，默认 `https://ciallo.kaguya.fan/?name=<类型>`，该服务目前已不可用）。
+
+## 图库 API（公开计次）
+
+外部脚本/其他程序请走统计入口，每次调用都会 +1 计入调用次数（与页面访问量同理，无需密钥）：
+
+- 索引：`GET https://poke-stats.huliaiya.icu/index.json`
+- 取图：`GET https://poke-stats.huliaiya.icu/poke/<类型>/<文件名>`（计次后 302 跳转到 GitHub Pages 原图）
+- 只计次：`GET https://poke-stats.huliaiya.icu/call` 或 `POST` 带 `{"type":"<类型>"}`
+- 统计：`GET https://poke-stats.huliaiya.icu/stats`
+
+直接访问 GitHub Pages 原图（`https://huliaiya.github.io/poke-pages/poke/...`）不计入调用次数。
 - 自定义图库：在 `resources/poke/default/`（或任意自定义类型名目录）中放入图片即可，无需额外配置。
 
 ## 事件说明
